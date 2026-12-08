@@ -1,697 +1,206 @@
-
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desa Asri - Kedamaian & Keindahan Pedesaan</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        sage: {
-                            50: '#f4f7f4',
-                            100: '#e3ebe3',
-                            200: '#ca9e9',
-                            300: '#a3baa3',
-                            500: '#608560',
-                            700: '#3d593d',
-                            900: '#213321',
-                        },
-                        cream: '#FDFBF7',
-                        wood: '#8C6D58',
-                        wheat: '#E6C875',
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <title>Pesona Desa Harmonika</title>
     <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            background-color: #FDFBF7;
-            color: #2D3748;
+            background-color: #f4f6f0;
+            color: #333;
+            line-height: 1.6;
         }
-        .hero-gradient {
-            background: linear-gradient(180deg, rgba(33, 51, 33, 0.4) 0%, rgba(33, 51, 33, 0.7) 100%);
+
+        /* Header & Navigasi */
+        header {
+            background-color: #2d5a27;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
         }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        nav a {
+            color: #e2efe0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
         }
-        ::-webkit-scrollbar-track {
-            background: #FDFBF7;
+
+        nav a:hover {
+            color: #ffffff;
+            text-decoration: underline;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #A3BAA3;
-            border-radius: 4px;
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 1rem;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #608560;
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Konten Utama */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Kartu Informasi (Grid) */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            border: 1px solid #e0e7df;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            color: #8c6239;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Highlight Section */
+        .highlight {
+            background-color: #e8f0e6;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid #2d5a27;
+            margin-bottom: 3rem;
+        }
+
+        .highlight h3 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3d1a;
+            color: #a3c29e;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-sage-300 selection:text-sage-900">
+<body>
 
-    <!-- Header / Navbar -->
-    <header class="fixed w-full top-0 z-50 transition-all duration-300 id="navbar" class="bg-cream/80 backdrop-blur-md border-b border-sage-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-full bg-sage-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                        <i data-lucide="sprout" class="w-5 h-5"></i>
-                    </div>
-                    <span class="font-serif text-2xl font-bold text-sage-900 tracking-tight">Desa Asri</span>
-                </a>
-
-                <!-- Nav Links -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#tentang" class="text-sage-900 hover:text-sage-500 font-medium transition-colors">Pesona</a>
-                    <a href="#galeri" class="text-sage-900 hover:text-sage-500 font-medium transition-colors">Galeri</a>
-                    <a href="#aktivitas" class="text-sage-900 hover:text-sage-500 font-medium transition-colors">Aktivitas</a>
-                    <a href="#cerita" class="text-sage-900 hover:text-sage-500 font-medium transition-colors">Cerita Desa</a>
-                    <a href="#ambience" class="text-sage-900 hover:text-sage-500 font-medium transition-colors flex items-center gap-1">
-                        <i data-lucide="volume-2" class="w-4 h-4 text-sage-500"></i> Suara Alam
-                    </a>
-                </nav>
-
-                <!-- CTA Button -->
-                <div class="hidden md:flex items-center gap-4">
-                    <a href="#reservasi" class="px-5 py-2.5 rounded-full bg-sage-700 text-white font-medium hover:bg-sage-900 transition-all shadow-sm hover:shadow-md">
-                        Reservasi Kunjungan
-                    </a>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-sage-900 hover:text-sage-500 focus:outline-none p-2">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sage-100 px-4 pt-2 pb-6 space-y-3">
-            <a href="#tentang" class="block py-2 text-sage-900 hover:text-sage-500 font-medium">Pesona</a>
-            <a href="#galeri" class="block py-2 text-sage-900 hover:text-sage-500 font-medium">Galeri</a>
-            <a href="#aktivitas" class="block py-2 text-sage-900 hover:text-sage-500 font-medium">Aktivitas</a>
-            <a href="#cerita" class="block py-2 text-sage-900 hover:text-sage-500 font-medium">Cerita Desa</a>
-            <a href="#ambience" class="block py-2 text-sage-900 hover:text-sage-500 font-medium">Suara Alam</a>
-            <a href="#reservasi" class="block w-full text-center py-3 mt-4 rounded-xl bg-sage-700 text-white font-medium">Reservasi Kunjungan</a>
-        </div>
+    <!-- Header -->
+    <header>
+        <h1>Desa Harmonika</h1>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#potensi">Potensi</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <!-- Background Image with Overlay -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop" alt="Pemandangan Sawah Desa" class="w-full h-full object-cover scale-105 animate-pulse" style="animation-duration: 10s;">
-            <div class="absolute inset-0 hero-gradient"></div>
-        </div>
-
-        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 py-32">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-sm font-medium mb-6">
-                <i data-lucide="sun" class="w-4 h-4 text-wheat"></i> Selamat Datang di Suasana Asri
-            </span>
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-sm">
-                Temukan Kedamaian Sejati di Pelukan Alam
-            </h1>
-            <p class="text-lg sm:text-xl text-sage-100 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-                Nikmati hangatnya sapaan warga, hijaunya persawahan, serta gemericik air yang menenangkan jiwa dari hiruk pikuk perkotaan.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="#aktivitas" class="w-full sm:w-auto px-8 py-4 rounded-full bg-wheat hover:bg-yellow-400 text-sage-900 font-semibold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-                    Jelajahi Aktivitas
-                </a>
-                <a href="#ambience" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md font-semibold transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="headphones" class="w-5 h-5"></i> Dengarkan Suara Alam
-                </a>
-            </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 flex flex-col items-center gap-2">
-            <span class="text-xs tracking-widest uppercase">Gulir ke bawah</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
-        </div>
+    <!-- Banner Utama (Hero) -->
+    <section class="hero" id="beranda">
+        <h2>Keasrian Alam & Kehangatan Warga</h2>
+        <p>Selamat datang di portal informasi Desa Harmonika, tempat kedamaian dan keindahan alam menyatu.</p>
     </section>
 
-    <!-- Intro & Highlights -->
-    <section id="tentang" class="py-24 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div>
-                    <span class="text-sage-500 font-semibold tracking-wider text-sm uppercase mb-2 block">Tentang Desa Kami</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-6 leading-tight">
-                        Kembali ke Akar Kehidupan yang Sederhana & Penuh Makna
-                    </h2>
-                    <p class="text-gray-600 mb-6 leading-relaxed">
-                        Desa Asri menyajikan harmoni antara budaya lokal yang masih terjaga dan keindahan bentang alam yang memukau. Di sini, waktu terasa berjalan lebih lambat, memberikan Anda ruang untuk bernapas dan menikmati momen.
-                    </p>
-                    <div class="grid grid-cols-2 gap-6 pt-4 border-t border-sage-100">
-                        <div class="flex items-start gap-3">
-                            <div class="p-2 bg-sage-100 rounded-lg text-sage-700">
-                                <i data-lucide="wind" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sage-900">Udara Segar</h4>
-                                <p class="text-sm text-gray-500">Bebas polusi, dikelilingi perbukitan hijau.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="p-2 bg-sage-100 rounded-lg text-sage-700">
-                                <i data-lucide="heart" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sage-900">Ramah Lingkungan</h4>
-                                <p class="text-sm text-gray-500">Menerapkan gaya hidup organik & keberlanjutan.</p>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Konten Utama -->
+    <div class="container">
+        
+        <!-- Sekilas Desa -->
+        <section class="highlight" id="tentang">
+            <h3>Tentang Desa Kami</h3>
+            <p>Desa Harmonika terletak di kaki pegunungan dengan udara yang sejuk dan pemandangan hijau yang membentang luas. Mayoritas penduduk kami bekerja di sektor pertanian dan perkebunan dengan tetap menjaga tradisi serta kelestarian lingkungan.</p>
+        </section>
+
+        <!-- Potensi Desa -->
+        <h2 class="section-title" id="potensi">Potensi Desa</h2>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Pertanian Organik</h3>
+                    <p>Hasil tani berupa beras merah, sayuran segar, dan buah-buahan yang ditanam secara alami tanpa bahan kimia buatan.</p>
                 </div>
-                <div class="relative">
-                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop" alt="Suasana Pedesaan" class="w-full h-[450px] object-cover">
-                    </div>
-                    <!-- Decorative Element -->
-                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-sage-200 rounded-3xl -z-0"></div>
-                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-wheat/40 rounded-3xl -z-0"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Wisata Alam</h3>
+                    <p>Nikmati jalur trekking pedesaan, pemandangan terasering sawah, dan kesegaran air sungai yang masih jernih.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Kerajinan Tangan</h3>
+                    <p>Produk anyaman bambu dan ukiran kayu khas kreasi warga lokal yang bernilai seni tinggi.</p>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Galeri Keindahan Desa -->
-    <section id="galeri" class="py-24 bg-sage-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-sage-500 font-semibold tracking-wider text-sm uppercase mb-2 block">Galeri Foto</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-4">Potret Kehidupan Pedesaan</h2>
-                <p class="text-gray-600">Setiap sudut desa menyimpan cerita dan keindahan alam yang tak ternilai.</p>
-            </div>
-
-            <!-- Grid Galeri -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1590447158019-883d8d5f8bc7?q=80&w=800&auto=format&fit=crop" alt="Sawah Pagi Hari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-sage-900/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-                    <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                        <span class="text-xs uppercase tracking-wider text-wheat font-medium">Persawahan</span>
-                        <h3 class="font-serif text-xl font-semibold mt-1">Pagi Berembun di Sawah Hijau</h3>
-                    </div>
-                </div>
-                <!-- Card 2 -->
-                <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=800&auto=format&fit=crop" alt="Rumah Kayu Tradisional" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-sage-900/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-                    <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                        <span class="text-xs uppercase tracking-wider text-wheat font-medium">Arsitektur</span>
-                        <h3 class="font-serif text-xl font-semibold mt-1">Rumah Kayu Kayu Sederhana</h3>
-                    </div>
-                </div>
-                <!-- Card 3 -->
-                <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?q=80&w=800&auto=format&fit=crop" alt="Kegiatan Petani" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-sage-900/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-                    <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                        <span class="text-xs uppercase tracking-wider text-wheat font-medium">Keseharian</span>
-                        <h3 class="font-serif text-xl font-semibold mt-1">Aktivitas Bertani Tradisional</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Paket Wisata & Aktivitas -->
-    <section id="aktivitas" class="py-24 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-sage-500 font-semibold tracking-wider text-sm uppercase mb-2 block">Pengalaman Interaktif</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-4">Aktivitas Seru di Desa</h2>
-                <p class="text-gray-600">Ikuti berbagai kegiatan otentik bersama warga lokal untuk pengalaman tak terlupakan.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Aktivitas 1 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sage-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
-                    <div>
-                        <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center text-sage-700 mb-6">
-                            <i data-lucide="tractor" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Tani & Bajak Sawah</h3>
-                        <p class="text-gray-600 text-sm mb-4">Belajar menanam padi dan mencoba membajak sawah secara tradisional.</p>
-                    </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-sage-700 font-medium">
-                        <span>Durasi: 2-3 Jam</span>
-                        <span>Termasuk Alat</span>
-                    </div>
-                </div>
-
-                <!-- Aktivitas 2 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sage-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
-                    <div>
-                        <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center text-sage-700 mb-6">
-                            <i data-lucide="apple" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Memetik Buah Organik</h3>
-                        <p class="text-gray-600 text-sm mb-4">Kunjungi kebun warga dan nikmati buah segar langsung dari pohonnya.</p>
-                    </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-sage-700 font-medium">
-                        <span>Durasi: 1.5 Jam</span>
-                        <span>Bawa Pulang Buah</span>
-                    </div>
-                </div>
-
-                <!-- Aktivitas 3 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sage-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
-                    <div>
-                        <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center text-sage-700 mb-6">
-                            <i data-lucide="bike" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Tur Sepeda Seputar Desa</h3>
-                        <p class="text-gray-600 text-sm mb-4">Menjelajahi jalanan pedesaan, melintasi jembatan kayu dan sungai jernih.</p>
-                    </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-sage-700 font-medium">
-                        <span>Durasi: 3 Jam</span>
-                        <span>Sewa Sepeda + Pemandu</span>
-                    </div>
-                </div>
-
-                <!-- Aktivitas 4 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sage-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
-                    <div>
-                        <div class="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center text-sage-700 mb-6">
-                            <i data-lucide="palette" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Workshop Kerajinan</h3>
-                        <p class="text-gray-600 text-sm mb-4">Membuat kerajinan bambu atau gerabah bersama pengrajin lokal berpengalaman.</p>
-                    </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-sage-700 font-medium">
-                        <span>Durasi: 2 Jam</span>
-                        <span>Hasil Karya Dibawa Pulang</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Suara Alam (Audio Ambience Simulator) -->
-    <section id="ambience" class="py-24 bg-sage-900 text-white relative overflow-hidden">
-        <!-- Background Ambient Glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sage-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <span class="text-wheat font-semibold tracking-wider text-sm uppercase mb-2 block">Pengalaman Relaksasi</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Suara Alam Pedesaan</h2>
-            <p class="text-sage-100 max-w-xl mx-auto mb-12 font-light">
-                Putar pemutar suara di bawah ini untuk merasakan suasana kedamaian desa kapan pun Anda butuhkan.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                <!-- Sound Item 1: Burung berkicau -->
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-full bg-wheat/20 text-wheat flex items-center justify-center mb-4">
-                        <i data-lucide="bird" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="font-semibold mb-2">Kicau Burung</h4>
-                    <button onclick="toggleAudio('birds')" id="btn-birds" class="mt-2 px-4 py-2 rounded-full bg-white/20 hover:bg-wheat hover:text-sage-900 text-xs font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Putar
-                    </button>
-                </div>
-
-                <!-- Sound Item 2: Gemericik Air -->
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-full bg-wheat/20 text-wheat flex items-center justify-center mb-4">
-                        <i data-lucide="waves" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="font-semibold mb-2">Gemericik Sungai</h4>
-                    <button onclick="toggleAudio('river')" id="btn-river" class="mt-2 px-4 py-2 rounded-full bg-white/20 hover:bg-wheat hover:text-sage-900 text-xs font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Putar
-                    </button>
-                </div>
-
-                <!-- Sound Item 3: Angin Sepuy-sepoi -->
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-full bg-wheat/20 text-wheat flex items-center justify-center mb-4">
-                        <i data-lucide="wind" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="font-semibold mb-2">Angin Dedaunan</h4>
-                    <button onclick="toggleAudio('wind')" id="btn-wind" class="mt-2 px-4 py-2 rounded-full bg-white/20 hover:bg-wheat hover:text-sage-900 text-xs font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Putar
-                    </button>
-                </div>
-
-                <!-- Sound Item 4: Gemericik Hujan -->
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-full bg-wheat/20 text-wheat flex items-center justify-center mb-4">
-                        <i data-lucide="cloud-rain" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="font-semibold mb-2">Hujan Rintik</h4>
-                    <button onclick="toggleAudio('rain')" id="btn-rain" class="mt-2 px-4 py-2 rounded-full bg-white/20 hover:bg-wheat hover:text-sage-900 text-xs font-semibold transition-all flex items-center gap-2">
-                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Putar
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cerita / Artikel Desa -->
-    <section id="cerita" class="py-24 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
-                <div>
-                    <span class="text-sage-500 font-semibold tracking-wider text-sm uppercase mb-2 block">Kisah & Artikel</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900">Catatan dari Desa</h2>
-                </div>
-                <p class="text-gray-600 max-w-md mt-4 md:mt-0">
-                    Bacaan santai mengenai tradisi, kearifan lokal, dan kisah kehidupan hangat warga desa.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Artikel 1 -->
-                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sage-100 hover:shadow-md transition-shadow">
-                    <img src="https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?q=80&w=600&auto=format&fit=crop" alt="Kopi Desa" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <span class="text-xs text-sage-500 font-medium">Kearifan Lokal</span>
-                        <h3 class="font-serif text-lg font-bold text-sage-900 mt-2 mb-3 hover:text-sage-500 transition-colors cursor-pointer">
-                            Tradisi Minum Kopi Senja Bersama Warga
-                        </h3>
-                        <p class="text-gray-600 text-sm line-clamp-3">
-                            Setiap sore, gubuk kecil di pinggir sawah menjadi saksi kehangatan percakapan para petani sehabis beraktivitas.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Artikel 2 -->
-                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sage-100 hover:shadow-md transition-shadow">
-                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=600&auto=format&fit=crop" alt="Panen Raya" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <span class="text-xs text-sage-500 font-medium">Budaya</span>
-                        <h3 class="font-serif text-lg font-bold text-sage-900 mt-2 mb-3 hover:text-sage-500 transition-colors cursor-pointer">
-                            Menyambut Musim Panen Raya Penuh Sukacita
-                        </h3>
-                        <p class="text-gray-600 text-sm line-clamp-3">
-                            Gotong royong warga desa saat panen tiba, diiringi rasa syukur dan hidangan khas pedesaan yang lezat.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Artikel 3 -->
-                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sage-100 hover:shadow-md transition-shadow">
-                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=600&auto=format&fit=crop" alt="Kabut Pagi" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <span class="text-xs text-sage-500 font-medium">Lingkungan</span>
-                        <h3 class="font-serif text-lg font-bold text-sage-900 mt-2 mb-3 hover:text-sage-500 transition-colors cursor-pointer">
-                            Menjaga Hutan & Sumber Mata Air Alami
-                        </h3>
-                        <p class="text-gray-600 text-sm line-clamp-3">
-                            Bagaimana masyarakat lokal merawat kelestarian lingkungan agar air bersih tetap mengalir hingga anak cucu.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Form Kontak & Reservasi -->
-    <section id="reservasi" class="py-24 bg-sage-50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-sage-100">
-                <div class="text-center mb-10">
-                    <span class="text-sage-500 font-semibold tracking-wider text-sm uppercase mb-2 block">Mari Berkunjung</span>
-                    <h2 class="font-serif text-3xl font-bold text-sage-900">Reservasi atau Hubungi Kami</h2>
-                    <p class="text-gray-600 text-sm mt-2">Isi formulir singkat ini dan kami akan menyambut Anda dengan hangat.</p>
-                </div>
-
-                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-2">Nama Lengkap</label>
-                            <input type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:border-sage-500 transition-colors">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-2">Alamat Email</label>
-                            <input type="email" required placeholder="budi@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:border-sage-500 transition-colors">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-2">Rencana Tanggal Kunjungan</label>
-                            <input type="date" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:border-sage-500 transition-colors text-gray-700">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-2">Pilihan Aktivitas</label>
-                            <select class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:border-sage-500 transition-colors text-gray-700">
-                                <option>Tani & Bajak Sawah</option>
-                                <option>Memetik Buah Organik</option>
-                                <option>Tur Sepeda Desa</option>
-                                <option>Workshop Kerajinan</option>
-                                <option>Hanya Tur Santai</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-2">Pesan / Catatan Tambahan</label>
-                        <textarea rows="4" placeholder="Tuliskan harapan atau pertanyaan Anda..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:border-sage-500 transition-colors"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-4 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-semibold transition-colors shadow-md">
-                        Kirim Pesan Reservasi
-                    </button>
-                </form>
-
-                <!-- Status Message Box -->
-                <div id="form-message" class="hidden mt-6 p-4 rounded-xl bg-sage-100 text-sage-900 text-center font-medium">
-                    Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
 
     <!-- Footer -->
-    <footer class="bg-sage-900 text-sage-100 py-16 border-t border-sage-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-                <!-- Col 1 -->
-                <div class="md:col-span-2">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-full bg-wheat flex items-center justify-center text-sage-900">
-                            <i data-lucide="sprout" class="w-5 h-5"></i>
-                        </div>
-                        <span class="font-serif text-2xl font-bold text-white tracking-tight">Desa Asri</span>
-                    </div>
-                    <p class="text-sage-300 text-sm max-w-sm leading-relaxed mb-6">
-                        Destinasi wisata pedesaan ramah lingkungan yang menghadirkan keaslian budaya, ketenangan alam, dan keramahan hangat.
-                    </p>
-                    <div class="flex items-center gap-4 text-sage-300">
-                        <a href="#" class="hover:text-wheat transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-wheat transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-wheat transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                    </div>
-                </div>
-
-                <!-- Col 2 -->
-                <div>
-                    <h4 class="font-semibold text-white mb-4">Navigasi</h4>
-                    <ul class="space-y-2 text-sm text-sage-300">
-                        <li><a href="#tentang" class="hover:text-white transition-colors">Pesona Desa</a></li>
-                        <li><a href="#galeri" class="hover:text-white transition-colors">Galeri Foto</a></li>
-                        <li><a href="#aktivitas" class="hover:text-white transition-colors">Paket Aktivitas</a></li>
-                        <li><a href="#cerita" class="hover:text-white transition-colors">Cerita & Artikel</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3 -->
-                <div>
-                    <h4 class="font-semibold text-white mb-4">Kontak Info</h4>
-                    <ul class="space-y-3 text-sm text-sage-300">
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-wheat shrink-0 mt-0.5"></i>
-                            <span>Jl. Lembah Hijau No. 12, Pedesaan Asri</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="phone" class="w-4 h-4 text-wheat shrink-0"></i>
-                            <span>+62 812 3456 7890</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="mail" class="w-4 h-4 text-wheat shrink-0"></i>
-                            <span>salam@desaasri.id</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 border-t border-sage-800 text-center text-xs text-sage-400">
-                <p>&copy; 2026 Desa Asri. Seluruh hak cipta dilindungi undang-undang.</p>
-            </div>
-        </div>
+    <footer id="kontak">
+        <p>&copy; 2026 Pemerintah Desa Harmonika. Seluruh hak cipta dilindungi.</p>
     </footer>
 
-    <!-- Audio Player Controller Script -->
-    <script>
-        // Lucide Icons setup
-        lucide.createIcons();
-
-        <!-- Mobile Menu Toggle -->
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Web Audio Synthesizer (Simulasi Suara Alam tanpa file eksternal)
-        let audioCtx = null;
-        let activeNodes = {};
-
-        function getAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
-
-        function toggleAudio(type) {
-            const btn = document.getElementById(`btn-${type}`);
-            
-            if (activeNodes[type]) {
-                // Stop sound
-                activeNodes[type].stop();
-                delete activeNodes[type];
-                btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> Putar`;
-                btn.classList.remove('bg-wheat', 'text-sage-900');
-                btn.classList.add('bg-white/20');
-            } else {
-                // Start sound
-                const ctx = getAudioContext();
-                const node = createNatureSound(ctx, type);
-                activeNodes[type] = node;
-                btn.innerHTML = `<i data-lucide="square" class="w-3.5 h-3.5"></i> Hentikan`;
-                btn.classList.remove('bg-white/20');
-                btn.classList.add('bg-wheat', 'text-sage-900');
-            }
-            lucide.createIcons();
-        }
-
-        // Noise/Sound Generator
-        function createNatureSound(ctx, type) {
-            const bufferSize = ctx.sampleRate * 2;
-            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
-
-            if (type === 'rain' || type === 'wind' || type === 'river') {
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-
-                const noise = ctx.createBufferSource();
-                noise.buffer = buffer;
-                noise.loop = true;
-
-                const filter = ctx.createBiquadFilter();
-                const gain = ctx.createGain();
-
-                if (type === 'rain') {
-                    filter.type = 'lowpass';
-                    filter.frequency.value = 1000;
-                    gain.gain.value = 0.15;
-                } else if (type === 'wind') {
-                    filter.type = 'bandpass';
-                    filter.frequency.value = 400;
-                    filter.Q.value = 3.0;
-                    gain.gain.value = 0.2;
-                } else if (type === 'river') {
-                    filter.type = 'lowpass';
-                    filter.frequency.value = 600;
-                    gain.gain.value = 0.25;
-                }
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(ctx.destination);
-                noise.start();
-
-                return {
-                    stop: () => {
-                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
-                        setTimeout(() => noise.stop(), 500);
-                    }
-                };
-            } else if (type === 'birds') {
-                // Synthesizing simple bird chirps
-                let isPlaying = true;
-
-                function chirp() {
-                    if (!isPlaying) return;
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    
-                    osc.type = 'sine';
-                    const freq = 2000 + Math.random() * 1500;
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(freq + 800, ctx.currentTime + 0.1);
-
-                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
-
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.15);
-
-                    const nextChirp = 400 + Math.random() * 2000;
-                    setTimeout(chirp, nextChirp);
-                }
-
-                chirp();
-
-                return {
-                    stop: () => {
-                        isPlaying = false;
-                    }
-                };
-            }
-        }
-
-        // Form Submit Handler
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const msgBox = document.getElementById('form-message');
-            msgBox.classList.remove('hidden');
-            document.getElementById('contact-form').reset();
-            
-            setTimeout(() => {
-                msgBox.classList.add('hidden');
-            }, 5000);
-        }
-    </script>
 </body>
 </html>
